@@ -11,6 +11,10 @@ export default defineConfig({
       input: {
         home: resolve(import.meta.dirname, "frontend/index.html"),
         faleConosco: resolve(import.meta.dirname, "frontend/FaleConosco.html"),
+        cadastro: resolve(import.meta.dirname, "frontend/cadastro.html"),
+        consultar: resolve(import.meta.dirname, "frontend/consultar.html"),
+        agendamentos: resolve(import.meta.dirname, "frontend/agendamentos.html"),
+        comentarios: resolve(import.meta.dirname, "frontend/comentarios.html"),
       },
     },
     outDir: "../dist",

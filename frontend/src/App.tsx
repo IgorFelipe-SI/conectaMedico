@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import ContactPage from "./ContactPage";
+import { AgendamentosPage, CadastroPage, ConsultarPage } from "./Pages";
 import logo from "../../_Imagens/_Logo/logo.png";
 
 const navigation = [
@@ -179,7 +180,11 @@ function HomePage() {
 }
 
 export default function App() {
-  return window.location.pathname.toLowerCase().endsWith("/faleconosco.html")
-    ? <ContactPage />
-    : <HomePage />;
+  const page = window.location.pathname.toLowerCase();
+  if (page.endsWith("/faleconosco.html")) return <ContactPage />;
+  if (page.endsWith("/cadastro.html")) return <CadastroPage />;
+  if (page.endsWith("/consultar.html")) return <ConsultarPage />;
+  if (page.endsWith("/agendamentos.html")) return <AgendamentosPage />;
+  if (page.endsWith("/comentarios.html")) return <ConsultarPage testimonials />;
+  return <HomePage />;
 }
