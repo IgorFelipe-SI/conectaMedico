@@ -1,10 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { PageBanner, SiteFooter, SiteHeader } from "./SiteLayout";
-import "../../_Css/_FaleConosco/header.css";
-import "../../_Css/_FaleConosco/section.css";
-import "../../_Css/_FaleConosco/main.css";
-import "../../_Css/_FaleConosco/footer.css";
-import "../../_Css/_Animacoes/mediaQuery2.css";
 
 const questions = [
   "Como faço meu cadastro?",

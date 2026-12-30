@@ -1,7 +1,36 @@
-import { useState, type FormEvent } from "react";
-import ContactPage from "./ContactPage";
+import { lazy, Suspense, useEffect, useState, type FormEvent } from "react";
 import { AgendamentosPage, CadastroPage, ConsultarPage } from "./Pages";
 import logo from "../../_Imagens/_Logo/logo.png";
+
+const ContactPage = lazy(() => import("./ContactPage"));
+
+const routeStyles: Record<string, () => Promise<unknown[]>> = {
+  cadastro: () => Promise.all([
+    import("../../_Css/_Cadastro/_header.css"), import("../../_Css/_Cadastro/_section.css"),
+    import("../../_Css/_Cadastro/_main.css"), import("../../_Css/_Cadastro/_footer.css"),
+    import("../../_Css/_Animacoes/mediaQuery5.css"),
+  ]),
+  consultar: () => Promise.all([
+    import("../../_Css/_Consultar/_header.css"), import("../../_Css/_Consultar/section.css"),
+    import("../../_Css/_Consultar/main.css"), import("../../_Css/_Consultar/_footer.css"),
+    import("../../_Css/_Animacoes/mediaQuery3.css"),
+  ]),
+  agendamentos: () => Promise.all([
+    import("../../_Css/_Agendamentos/_header.css"), import("../../_Css/_Agendamentos/_section.css"),
+    import("../../_Css/_Agendamentos/_main.css"), import("../../_Css/_Agendamentos/_footer.css"),
+    import("../../_Css/_Animacoes/mediaQuery4.css"),
+  ]),
+  comentarios: () => Promise.all([
+    import("../../_Css/_Comentarios/_header.css"), import("../../_Css/_Comentarios/_section.css"),
+    import("../../_Css/_Comentarios/_main.css"), import("../../_Css/_Comentarios/_footer.css"),
+    import("../../_Css/_Animacoes/mediaQuery6.css"),
+  ]),
+  faleconosco: () => Promise.all([
+    import("../../_Css/_FaleConosco/header.css"), import("../../_Css/_FaleConosco/section.css"),
+    import("../../_Css/_FaleConosco/main.css"), import("../../_Css/_FaleConosco/footer.css"),
+    import("../../_Css/_Animacoes/mediaQuery2.css"),
+  ]),
+};
 
 const navigation = [
   { label: "HOME", href: "index.html" },
@@ -181,10 +210,20 @@ function HomePage() {
 
 export default function App() {
   const page = window.location.pathname.toLowerCase();
-  if (page.endsWith("/faleconosco.html")) return <ContactPage />;
-  if (page.endsWith("/cadastro.html")) return <CadastroPage />;
-  if (page.endsWith("/consultar.html")) return <ConsultarPage />;
-  if (page.endsWith("/agendamentos.html")) return <AgendamentosPage />;
-  if (page.endsWith("/comentarios.html")) return <ConsultarPage testimonials />;
+  const route = page.endsWith("/faleconosco.html") ? "faleconosco"
+    : page.endsWith("/cadastro.html") ? "cadastro"
+      : page.endsWith("/consultar.html") ? "consultar"
+        : page.endsWith("/agendamentos.html") ? "agendamentos"
+          : page.endsWith("/comentarios.html") ? "comentarios" : "home";
+  useEffect(() => {
+    const loadStyles = routeStyles[route];
+    if (loadStyles) void loadStyles();
+  }, [route]);
+
+  if (route === "faleconosco") return <Suspense fallback={<p>Carregando…</p>}><ContactPage /></Suspense>;
+  if (route === "cadastro") return <CadastroPage />;
+  if (route === "consultar") return <ConsultarPage />;
+  if (route === "agendamentos") return <AgendamentosPage />;
+  if (route === "comentarios") return <ConsultarPage testimonials />;
   return <HomePage />;
 }

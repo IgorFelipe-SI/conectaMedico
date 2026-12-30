@@ -1,25 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { PageBanner, SiteFooter, SiteHeader } from "./SiteLayout";
-import "../../_Css/_Cadastro/_header.css";
-import "../../_Css/_Cadastro/_section.css";
-import "../../_Css/_Cadastro/_main.css";
-import "../../_Css/_Cadastro/_footer.css";
-import "../../_Css/_Consultar/_header.css";
-import "../../_Css/_Consultar/section.css";
-import "../../_Css/_Consultar/main.css";
-import "../../_Css/_Consultar/_footer.css";
-import "../../_Css/_Agendamentos/_header.css";
-import "../../_Css/_Agendamentos/_section.css";
-import "../../_Css/_Agendamentos/_main.css";
-import "../../_Css/_Agendamentos/_footer.css";
-import "../../_Css/_Comentarios/_header.css";
-import "../../_Css/_Comentarios/_section.css";
-import "../../_Css/_Comentarios/_main.css";
-import "../../_Css/_Comentarios/_footer.css";
-import "../../_Css/_Animacoes/mediaQuery3.css";
-import "../../_Css/_Animacoes/mediaQuery4.css";
-import "../../_Css/_Animacoes/mediaQuery5.css";
-import "../../_Css/_Animacoes/mediaQuery6.css";
 
 const states = ["Acre", "Alagoas", "Amapá", "Amazonas", "Bahia", "Ceará", "Distrito Federal", "Espírito Santo", "Goiás", "Maranhão", "Mato Grosso", "Mato Grosso do Sul", "Minas Gerais", "Pará", "Paraíba", "Paraná", "Pernambuco", "Piauí", "Rio de Janeiro", "Rio Grande do Norte", "Rio Grande do Sul", "Rondônia", "Roraima", "Santa Catarina", "São Paulo", "Sergipe", "Tocantins"];
 const specialties = ["Cardiologia", "Neurologia", "Dermatologia", "Gastroenterologia", "Angiologia", "Pediatria", "Oftalmologia", "Geriatria", "Urologia"];
@@ -75,7 +55,12 @@ export function ConsultarPage({ testimonials = false }: { testimonials?: boolean
   const [state, setState] = useState("");
   const [insurance, setInsurance] = useState("");
   const [doctorName, setDoctorName] = useState("");
-  const [comments, setComments] = useState([{ user: "@UserName", doctor: "Dr. Fulano", specialty: "Cardiologia", text: "Atendimento atencioso e muito claro durante a consulta." }]);
+  const [comments, setComments] = useState([
+    { user: "@UserName", doctor: "Dr. Fulano", specialty: "Cardiologia", text: "Atendimento atencioso e muito claro durante a consulta." },
+    { user: "@UserName", doctor: "Dra. Maria Silva", specialty: "Neurologia", text: "A consulta foi organizada e minhas dúvidas foram respondidas." },
+    { user: "@UserName", doctor: "Dr. João Santos", specialty: "Dermatologia", text: "Recebi orientações claras para dar continuidade ao tratamento." },
+    { user: "@UserName", doctor: "Dra. Ana Costa", specialty: "Pediatria", text: "Profissional acolhedora e cuidadosa durante o atendimento." },
+  ]);
   const [newSpecialty, setNewSpecialty] = useState("");
   const [newDoctor, setNewDoctor] = useState("");
   const [newComment, setNewComment] = useState("");
