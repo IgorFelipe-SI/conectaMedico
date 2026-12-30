@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import ContactPage from "./ContactPage";
 import logo from "../../_Imagens/_Logo/logo.png";
 
 const navigation = [
@@ -31,7 +32,7 @@ const serviceSteps = [
 const usernamePattern = /^[a-zA-Z]+$/;
 const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-export default function App() {
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -175,4 +176,10 @@ export default function App() {
       </footer>
     </>
   );
+}
+
+export default function App() {
+  return window.location.pathname.toLowerCase().endsWith("/faleconosco.html")
+    ? <ContactPage />
+    : <HomePage />;
 }
